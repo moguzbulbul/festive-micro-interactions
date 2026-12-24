@@ -30,7 +30,7 @@ article{background:var(--paper);display:flex;flex-direction:column;min-width:0}
 <header><h1>Festive micro-interactions</h1><button class="b" id="all">Play all</button><button class="b" id="th">Light</button></header>
 <main></main>
 <script>(() => {
-  // work/festive-drop/interactions/kit.js
+  // kit.js
   var clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   var mix = (a, b, t) => a + (b - a) * t;
   var smooth = (a, b, x) => {
@@ -271,7 +271,7 @@ article{background:var(--paper);display:flex;flex-direction:column;min-width:0}
     return p;
   };
 
-  // work/festive-drop/interactions/hover.js
+  // hover.js
   var R = 12;
   function lights(c) {
     const card2 = c.s.querySelector(".c"), N = 72, y = new Float32Array(N + 1), v = new Float32Array(N + 1), C = ["#ff4a38", "#ffa726", "#2ec56c", "#4b8dff"];
@@ -725,7 +725,7 @@ article{background:var(--paper);display:flex;flex-direction:column;min-width:0}
     };
   }
 
-  // work/festive-drop/interactions/press.js
+  // press.js
   var inout = (t) => {
     t = clamp(t);
     return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -1261,7 +1261,7 @@ article{background:var(--paper);display:flex;flex-direction:column;min-width:0}
     };
   }
 
-  // work/festive-drop/interactions/wait.js
+  // wait.js
   var IDLE = 1.5;
   function flake(c) {
     const bare = "bare" in c.s.dataset, dk = () => col.dark || bare, ice2 = () => bare ? "#eaf4ff" : col.ice;
@@ -1413,7 +1413,7 @@ article{background:var(--paper);display:flex;flex-direction:column;min-width:0}
   }
   function candle(c) {
     const inp = c.s.querySelector("input");
-    let idle = 0, fl = 0, S = [], force = false, blow = 0, drip = 0, lean = 0;
+    let idle = 0, fl = 0, S = [], force = false, demoValue = null, blow = 0, drip = 0, lean = 0;
     const cx = document.createElement("canvas").getContext("2d");
     const act = () => {
       idle = 0;
@@ -1577,9 +1577,14 @@ article{background:var(--paper);display:flex;flex-direction:column;min-width:0}
     };
     c.on.stop = () => {
       force = false;
+      if (demoValue !== null) {
+        inp.value = demoValue;
+        demoValue = null;
+      }
     };
     c.demo = async (w) => {
       const b = c.box(inp), old = inp.value;
+      demoValue = old;
       await w(c.go(b.x + b.w * 0.72, b.y + b.h * 0.7, 520));
       force = true;
       idle = 0;
@@ -1596,6 +1601,7 @@ article{background:var(--paper);display:flex;flex-direction:column;min-width:0}
       }
       await w(c.wait(900));
       inp.value = old;
+      demoValue = null;
       force = false;
     };
   }
@@ -1788,7 +1794,7 @@ article{background:var(--paper);display:flex;flex-direction:column;min-width:0}
     };
   }
 
-  // work/festive-drop/interactions/micro.js
+  // micro.js
   var card = (h, p, a, b, ring) => `<div class="c${ring ? " ring" : ""}"><h3>${h}</h3><p>${p}</p><div class="d m"><span>${a}</span><span>${b}</span></div></div>`;
   var list = (k, a) => `<div class="c l ring">${a.map((t) => k ? `<button class="r k" role="checkbox"><span class="bx"></span>${t}</button>` : `<button class="r" role="switch">${t}<span class="sw"></span></button>`).join("")}</div>`;
   var G = [

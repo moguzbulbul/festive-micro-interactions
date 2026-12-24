@@ -87,7 +87,7 @@ article{background:var(--paper);display:flex;flex-direction:column;min-width:0}
         this.on.down?.();
         this.wake();
       });
-      addEventListener("pointerup", () => {
+      for (const end of ["pointerup", "pointercancel"]) addEventListener(end, () => {
         if (this.p.down && !this.demoing) {
           this.p.down = false;
           this.on.up?.();

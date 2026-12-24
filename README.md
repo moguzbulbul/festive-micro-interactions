@@ -53,6 +53,16 @@ Share one clock and animation loop between multiple cells, as in `micro.js`. Aft
 
 The effects use native buttons and inputs. Switch and checkbox states update immediately. Demo playback yields to real pointer input. The runtime reads `prefers-reduced-motion` when loaded. These are reference implementations: retain your application's own state, event handlers, focus behavior and component cleanup when integrating them.
 
+## Use it as a skill
+
+`SKILL.md` tells a coding agent which effect fits which part and how to attach it. For Claude Code:
+
+```sh
+git clone https://github.com/moguzbulbul/festive-micro-interactions ~/.claude/skills/festive-micro-interactions
+```
+
+> Use festive-micro-interactions on our task list. Only the checkboxes, until 6 January.
+
 ## Files
 
 - `kit.js`: drawing utilities, palette, pointer state and demo clock.
@@ -64,3 +74,7 @@ The effects use native buttons and inputs. Switch and checkbox states update imm
 - `demo.html`: bundled offline demo.
 
 No service credentials, signup system, email sender, site assets or customer data are included.
+
+## License
+
+[MIT](LICENSE)
